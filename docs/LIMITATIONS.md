@@ -51,3 +51,9 @@ Real results from `python scripts/dev.py spike` (see `docs/FLOCI_SPIKE.md`).
 | --- | --- | --- | --- |
 | SNS e-mail | `setup_log_alarms.js` can subscribe `ALERT_EMAIL` to both topics, but the emulator does not send real e-mail, so delivery is shown with an SQS subscription instead (`node scripts/sns_peek.js --test`) | emulators do not run a mail server | on AWS the address gets a confirmation e-mail, then every alert and daily summary |
 | Account id in the topic ARN | `docker-compose.yml` uses `arn:aws:sns:us-east-1:000000000000:ett-compliance-daily`. If your emulator uses another account id, copy the ARN that `setup_log_alarms.js` prints into `SNS_DAILY_TOPIC_ARN` in `.env` | emulators differ | the real account id; the IAM policy already allows only this topic |
+
+### External database (Neon)
+
+| Area | What differs | Reason | Note |
+| --- | --- | --- | --- |
+| Neon PostgreSQL | Optional: with `NEON_DATABASE_URL`, `DB_HOST`, `DB_NAME` and `DB_SSL=true` in `.env`, the same schema, roles and seed are loaded into Neon and the three services connect to it over TLS with their own least-privilege roles. The local postgres container is then only used to run `psql`. | the course recommends an external managed database next to Floci | Neon plays the role of Amazon RDS in the AWS design |

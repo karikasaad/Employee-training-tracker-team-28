@@ -22,7 +22,9 @@ x-service-env: &service-env
   SENDGRID_FROM_EMAIL: ${SENDGRID_FROM_EMAIL:-noreply@example.com}
   DB_HOST: ${DB_HOST:-postgres}
   DB_PORT: ${DB_PORT:-5432}
-  DB_NAME: ${POSTGRES_DB:-ett}
+  DB_NAME: ${DB_NAME:-${POSTGRES_DB:-ett}}
+  # EN: "true" when the database is Neon (TLS required). Franco: "true" law el database Neon (TLS lazem).
+  DB_SSL: ${DB_SSL:-false}
   # EN: Cognito ids (public, not secrets); filled in .env after running cognito_init.js. Empty = login not configured yet.
   # Franco: ids bta3et Cognito (3ammeh, mesh secrets); betetmali fel .env ba3d cognito_init.js. Fadya = el login lessa mesh mazboot.
   COGNITO_ISSUER: ${COGNITO_ISSUER:-}

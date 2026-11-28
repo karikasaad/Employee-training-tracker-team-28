@@ -26,7 +26,7 @@ async function main() {
     password: env.DB_S3_PASSWORD,
     host: env.DB_HOST || 'postgres',
     port: Number(env.DB_PORT || 5432),
-    dbname: env.POSTGRES_DB || 'ett',
+    dbname: env.DB_NAME || env.POSTGRES_DB || 'ett', // EN: DB_NAME = Neon database / Franco: DB_NAME = database Neon
   });
   try {
     await callAws('secretsmanager', 'secretsmanager.PutSecretValue', { SecretId: SECRET_ID, SecretString }, { config });

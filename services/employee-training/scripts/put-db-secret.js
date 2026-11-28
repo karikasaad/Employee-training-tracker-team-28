@@ -39,7 +39,7 @@ async function main() {
     password: env.DB_S1_PASSWORD,
     host: env.DB_HOST || 'postgres',
     port: Number(env.DB_PORT || 5432),
-    dbname: env.POSTGRES_DB || 'ett',
+    dbname: env.DB_NAME || env.POSTGRES_DB || 'ett', // EN: DB_NAME = Neon database / Franco: DB_NAME = database Neon
   });
   try {
     await client.send(new PutSecretValueCommand({ SecretId: 'ett/db/s1', SecretString }));
